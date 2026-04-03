@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Home | VanguardCraft</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="icon" type="image/png" href="CSS/favicon.png">
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <h1>VanguardCraft</h1>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="discord.html">Discord</a></li>
+        <li><a href="mods-tlauncher.html">TLauncher</a></li>
+        <li><a href="mods-curseforge.html">CurseForge</a></li>
+        <li><a href="tienda.html">Tienda</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <h2 class="section-title">Bienvenido a nuestro servidor</h2>
+
+  <p class="section-content">
+    Bienvenido a <strong>VanguardCraft</strong>, un servidor Java <strong>1.20.1</strong>
+    enfocado en la diversión, estabilidad y una comunidad sana.
+  </p>
+
+  <p class="section-content">
+    Contamos con mods optimizados, eventos frecuentes, economía equilibrada
+    y un sistema de rangos NO pay-to-win.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Información del servidor</h3>
+      <ul>
+        <li><b>IP: VanguardCraft.playwn.co</b></li>
+        <li>Versión: 1.20.1</li>
+        <li>Modo: Survival Modded</li>
+        <li>Soporte: Discord</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>¿Por qué jugar aquí?</h3>
+      <ul>
+        <li>✔ Comunidad activa</li>
+        <li>✔ Mods estables</li>
+        <li>✔ Staff activo</li>
+        <li>✔ Eventos semanales</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TABLÓN DE ANUNCIOS PROFESIONAL -->
+  <div class="announcements-section">
+
+    <div class="announcements-header">
+      <h3>Tablón de anuncios</h3>
+      <p>Estado del servidor · Eventos · Comunicados</p>
+    </div>
+
+    <div class="announcements-grid">
+
+      <!-- ESTADO DEL SERVIDOR (AUTOMÁTICO) -->
+      <div class="announcement-card status" id="server-status">
+        <div class="announcement-top">
+          <span class="announcement-icon" id="status-icon">⏳</span>
+          <span class="announcement-title" id="status-title">Comprobando estado...</span>
+        </div>
+
+        <p class="announcement-text" id="status-text">
+          Consultando estado del servidor.
+        </p>
+
+        <div class="announcement-footer">
+          Última actualización: <span id="status-time">--</span>
+        </div>
+      </div>
+
+      <!-- EVENTO -->
+        <div class="announcement-card event auto-date">
+        <div class="announcement-top">
+          <span class="announcement-icon">🛠️</span>
+          <span class="announcement-title"><b>MANTENIMIENTO TÉCNICO EN CURSO</b></span>
+        </div>
+
+  <p class="announcement-text">
+    <p>Estamos realizando ajustes profundos para mejorar tu experiencia de juego. El servidor permanecerá entregable/online, pero con las siguientes condiciones:</p>
+      <ul>
+        <li><b>⚡Mejora de Conectividad:</b> Estamos optimizando el sistema para reducir el ping y eliminar el lag.</li>
+        <li><b>💸 Reajuste de Economía: </b> Solucionando errores y equilibrando los precios del servidor.</li>
+        <li><b>🔧 Estabilidad:</b> Corrección de bugs generales y limpieza técnica.</li>
+      </ul>
+      <br>
+    <p><b>⚠️ IMPORTANTE:</b> Habrá reinicios constantes durante las próximas horas. Puedes entrar a jugar, pero ten en cuenta que el servidor se cerrará y abrirá repetidamente para aplicar los cambios.</p>
+      <br>
+    <p>¡Gracias por formar parte de nuestra comunidad y por su paciencia! 🚀</p>
+  </p>
+
+  <div class="announcement-footer">
+    Actualizado: <span class="date-output"></span>
+  </div>
+</div>
+
+
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  © 2026 VanguardCraft
+</footer>
+
+<!-- SCRIPT ESTADO SERVIDOR -->
+<script>
+const SERVER_IP = "VanguardCraft.playwn.co";
+const API_URL = `https://api.mcsrvstat.us/2/${SERVER_IP}`;
+
+async function checkServerStatus() {
+  try {
+    const res = await fetch(API_URL);
+    const data = await res.json();
+
+    const card = document.getElementById("server-status");
+    const icon = document.getElementById("status-icon");
+    const title = document.getElementById("status-title");
+    const text = document.getElementById("status-text");
+    const time = document.getElementById("status-time");
+
+    time.textContent = new Date().toLocaleString("es-ES");
+
+    if (data.online) {
+      card.className = "announcement-card status online";
+      icon.textContent = "🟢";
+      title.textContent = "Servidor ONLINE";
+      text.textContent = `Jugadores: ${data.players.online}/${data.players.max}`;
+      //text.textContent = "El servidor está en periodo de mantenimiento. Pronto estará disponible!!";
+    } else {
+      card.className = "announcement-card status offline";
+      icon.textContent = "🔴";
+      title.textContent = "Servidor OFFLINE";
+      text.textContent = "El servidor no está disponible.";
+    }
+  } catch {
+    console.log("Error consultando servidor");
+  }
+}
+
+// Aplica fecha automática a todas las tarjetas marcadas
+checkServerStatus();
+setInterval(checkServerStatus, 60000);
+</script>
+<script>
+function getFormattedDate() {
+  const now = new Date();
+  return now.toLocaleString("es-ES", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+// Aplica fecha automática a todas las tarjetas marcadas
+document.querySelectorAll(".auto-date").forEach(card => {
+  const dateSpan = card.querySelector(".date-output");
+  if (dateSpan) {
+    dateSpan.textContent = getFormattedDate();
+  }
+});
+</script>
+
+
+
+</body>
+</html>

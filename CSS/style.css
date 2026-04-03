@@ -1,0 +1,302 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== BODY + FONDO MINECRAFT ===== */
+body {
+  min-height: 100vh;
+  color: #eaeaea;
+  background: 
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)),
+    url("fondo.jpg") no-repeat center center fixed;
+  background-size: cover;
+  line-height: 1.6;
+}
+
+/* ===== HEADER PROFESIONAL ===== */
+header {
+  width: 100%;
+  background: rgba(15,15,15,0.95);
+  padding: 15px 50px;
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.header-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* TÍTULO */
+header h1 {
+  color: #00bfff;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* MENÚ DE NAVEGACIÓN */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: #eaeaea;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.3s, transform 0.3s;
+}
+
+nav a:hover {
+  color: #00bfff;
+  transform: translateY(-2px);
+}
+
+/* ===== SECCIONES ===== */
+section {
+  background: rgba(0,0,0,0.55);
+  margin: 40px auto;
+  padding: 70px 20px;
+  max-width: 1300px;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  color: #00bfff;
+  margin-bottom: 25px;
+}
+
+.section-content {
+  max-width: 900px;
+  margin: 0 auto 20px auto;
+  font-size: 1.05rem;
+}
+
+/* ===== BOTONES ===== */
+.btn {
+  display: inline-block;
+  background: #00bfff;
+  color: #000;
+  padding: 15px 32px;
+  border-radius: 30px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,191,255,0.6);
+}
+
+/* ===== TARJETAS ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 35px;
+  margin-top: 40px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  justify-items: center;
+}
+
+.card {
+  background: rgba(25,25,25,0.95);
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: left;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.8);
+}
+
+.card h3 {
+  color: #00bfff;
+  margin-bottom: 15px;
+}
+
+.card p {
+  margin-bottom: 15px;
+}
+
+.card ul {
+  padding-left: 20px;
+}
+
+.card li {
+  margin-bottom: 8px;
+}
+
+/* ===== FILA INFERIOR CENTRADA ===== */
+.cards-bottom {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.cards-bottom .card {
+  max-width: 400px;
+}
+
+/* ===== LISTAS ===== */
+ul, ol {
+  max-width: 900px;
+  margin: 20px auto;
+  text-align: left;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: rgba(15,15,15,0.95);
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .header-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  section {
+    margin: 20px;
+    padding: 50px 20px;
+  }
+
+  .cards-bottom {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+/* ===== TABLÓN DE ANUNCIOS ===== */
+.announcements-section {
+  margin-top: 80px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.announcements-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.announcements-header h3 {
+  font-size: 2.2rem;
+  color: #00bfff;
+}
+
+.announcements-header p {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.announcements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.announcement-card {
+  background: rgba(22,22,22,0.95);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.announcement-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.85);
+}
+
+.announcement-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.announcement-icon {
+  font-size: 1.4rem;
+}
+
+.announcement-title {
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+.announcement-text {
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+}
+
+.announcement-footer {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 10px;
+}
+
+/* ESTADOS */
+.status.online {
+  border-left: 5px solid #00c853;
+}
+
+.status.offline {
+  border-left: 5px solid #d50000;
+}
+
+.event {
+  border-left: 5px solid #ffab00;
+}
+
+
+/* MANTENIMIENTO */
+.status.maintenance {
+  border-left: 5px solid #ff9800;
+}
+
+.status.maintenance .announcement-title {
+  color: #ffb74d;
+}
